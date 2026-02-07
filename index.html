@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <form onsubmit="addStudent(event)">
+    <h1>Student Registration</h1>
+
+    <div>
+      <label>Last Name</label>
+      <input type="text" id="lastName" placeholder="Packer" required>
+    </div>
+    <div>
+      <label>First Name</label>
+      <input type="text" id="firstName" placeholder="James" required>
+    </div>
+    <div>
+      <label>Email Address</label>
+      <input type="email" id="email" placeholder="example@gmail.com" required>
+    </div>
+    <div>
+      <label>Gender</label><br>
+      <input type="radio" name="gender" value="male" required>Male
+      <input type="radio" name="gender" value="female">Female
+    </div>
+    
+    <button type="submit" onclick="addStudent()">Register Student</button>
+  </form>
+  <div id="display_students"></div>
+
+  <ul id="list"></ul>
+  <table id="table">
+    <tr>
+      <th>S/N</th>
+      <th>Name</th>
+      <th>Matric no.</th>
+    </tr>
+  </table>
+
+</body>
+<script src="student.js"></script>
+</html>
