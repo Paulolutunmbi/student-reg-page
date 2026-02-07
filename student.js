@@ -13,32 +13,64 @@ function addStudent(event) {
     return;
   }
   const emailRegex =/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-
-  // const display_students = document.getElementById("display_students");
-  // const list = document.getElementById("list");
-
-  // for (let i = 0; i < studentNames.length; i++) {
-  //   table.innerHTML += `
-  // <tr>
-  // <td>${i + 1}</td>
-  // <td>${studentNames}</td>
-  // <td>${matricNumbers}</td
-  // ></tr>`;
-  // }
-
-  function addStudent() {
-   
-
-    if (studentNames.indexOf(firstName) != -1) {
-      alert("Student name already exists");
-    } else {
-      studentNames.push(firstName);
-      table.innerHTML += "";
-    }
-
-    table.innerHtml += `<tr>
-  <td>${studentNames.length}</td>
-  <td>${firstName}</td></tr>`;
+  if (!emailRegex.test(email)) {
+  alert("Invalid email address")
+  return;
   }
-}
+
+  const emailExists = studentNames.some(
+  student => student.email === email
+  );
+
+  if (emailExists) {
+    alert("This email is already registered");
+    return;
+  }
+
+  const gender = document.querySelector('input[name="gender"]:checked').value;
+
+  function generatorMatric() {
+  const year = new Date().getFullYear();
+  const randomNumber = Math.floor(Math.random() * 11000);
+  const lastFiveDigits = String(randomNumber).padStart(5, "0");
+  return `${year}0${lastFiveDigits}`;
+  }
+
+  const matric = generatorMatric();
+
+  const student = {
+    firstName,
+    lastName,
+    email,
+    gender,
+    matric
+  };
+  
+  
+  studentNames.push(student);
+
+  renderTable();
+  }
+
+  function renderTable() {
+        table.innerHTML = `
+          <tr>
+            <th>S/N</th>
+            <th>Name</th>
+            <th>Gender</th>
+            <th>Email</th>
+            <th>Matric no.</th>
+          </tr>`;
+
+        for (let i = 0; i < studentNames.length; i++) { 
+          table.innerHTML += `
+            <tr>
+              <td>${i + 1}</td>
+              <td>${studentNames[i].firstName} ${studentNames[i].lastName}</td>
+              <td>${studentNames[i].gender}</td>
+              <td>${studentNames[i].email}</td>
+              <td>${studentNames[i].matric}</td>
+            </tr>`;
+
+  }
+  }
