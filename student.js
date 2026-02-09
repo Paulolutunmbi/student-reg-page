@@ -1,5 +1,41 @@
-studentNames = [];
+let studentNames = [];
 const table = document.getElementById("table");
+
+function saveStudents() {
+  localStorage.setItem("students", JSON.stringify(studentNames));
+}
+
+function loadStudents() {
+  const savedStudents = localStorage.getItem("students");
+  if (savedStudents) {
+    studentNames = JSON.parse(savedStudents);
+    renderTable();
+  }
+}
+
+
+function generateMatric() {
+  const year = new Date().getFullYear();
+  const randomNumber = Math.floor(Math.random() * 11000);
+  const lastFiveDigits = String(randomNumber).padStart(5, "0");
+  return `${year}0${lastFiveDigits}`;
+}
+
+function generateUniqueMatric() {
+  let matric;
+  let exists;
+
+  do {
+    matric = generateMatric();
+    exists = studentNames.some(student => student.matric === matric);
+  } while (exists);
+
+  return matric;
+  }
+
+
+loadStudents();
+
 function addStudent(event) {
   event.preventDefault();
 
@@ -28,28 +64,22 @@ function addStudent(event) {
   }
 
   const gender = document.querySelector('input[name="gender"]:checked').value;
-
-  function generatorMatric() {
-  const year = new Date().getFullYear();
-  const randomNumber = Math.floor(Math.random() * 11000);
-  const lastFiveDigits = String(randomNumber).padStart(5, "0");
-  return `${year}0${lastFiveDigits}`;
-  }
-
-  const matric = generatorMatric();
+  const matric = generateUniqueMatric();
 
   const student = {
     firstName,
     lastName,
     email,
     gender,
-    matric
+    matric,
+    course
   };
   
   
   studentNames.push(student);
-
+  saveStudents();
   renderTable();
+
   }
 
   function renderTable() {
@@ -60,6 +90,7 @@ function addStudent(event) {
             <th>Gender</th>
             <th>Email</th>
             <th>Matric no.</th>
+            <th>Action</th>
           </tr>`;
 
         for (let i = 0; i < studentNames.length; i++) { 
@@ -70,7 +101,27 @@ function addStudent(event) {
               <td>${studentNames[i].gender}</td>
               <td>${studentNames[i].email}</td>
               <td>${studentNames[i].matric}</td>
+              <td>
+              <img
+              src = "delete-symbol.svg"
+              alt = "Delete"
+              style="cursor:pointer; width:20px; height:20px;"onclick="showDeleteOptions(${i})"/>
+              </td>
             </tr>`;
-
+  } 
   }
+  
+  function showDeleteOptions(index) {
+    const confirmDelete = confirm(
+      `Are you sure you want to delete ${studentNames[index].firstName} ${studentNames[index].lastName}?`
+    );
+    if (confirmDelete) {
+      deleteStudent(index);
+    }
+  }
+
+  function deleteStudent(index) {
+    studentNames.splice(index, 1);
+    saveStudents();
+    renderTable();
   }
