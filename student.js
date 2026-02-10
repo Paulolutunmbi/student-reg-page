@@ -84,31 +84,39 @@ function addStudent(event) {
 
   function renderTable() {
         table.innerHTML = `
-          <tr>
-            <th>S/N</th>
-            <th>Name</th>
-            <th>Gender</th>
-            <th>Email</th>
-            <th>Matric no.</th>
-            <th>Action</th>
-          </tr>`;
+          <thead class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white">
+            <tr>
+              <th class="px-6 py-4 text-left text-sm font-semibold uppercase tracking-wider">S/N</th>
+              <th class="px-6 py-4 text-left text-sm font-semibold uppercase tracking-wider">Name</th>
+              <th class="px-6 py-4 text-left text-sm font-semibold uppercase tracking-wider">Gender</th>
+              <th class="px-6 py-4 text-left text-sm font-semibold uppercase tracking-wider">Email</th>
+              <th class="px-6 py-4 text-left text-sm font-semibold uppercase tracking-wider">Matric no.</th>
+              <th class="px-6 py-4 text-center text-sm font-semibold uppercase tracking-wider">Action</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200">`;
 
         for (let i = 0; i < studentNames.length; i++) { 
+          const rowClass = i % 2 === 0 ? 'bg-gray-50' : 'bg-white';
           table.innerHTML += `
-            <tr>
-              <td>${i + 1}</td>
-              <td>${studentNames[i].firstName} ${studentNames[i].lastName}</td>
-              <td>${studentNames[i].gender}</td>
-              <td>${studentNames[i].email}</td>
-              <td>${studentNames[i].matric}</td>
-              <td>
-              <img
-              src = "delete-symbol.svg"
-              alt = "Delete"
-              style="cursor:pointer; width:20px; height:20px;"onclick="showDeleteOptions(${i})"/>
+            <tr class="${rowClass} hover:bg-blue-50 transition duration-150">
+              <td class="px-6 py-4 text-sm text-gray-700 font-medium">${i + 1}</td>
+              <td class="px-6 py-4 text-sm text-gray-800 font-medium">${studentNames[i].firstName} ${studentNames[i].lastName}</td>
+              <td class="px-6 py-4 text-sm text-gray-700 capitalize">${studentNames[i].gender}</td>
+              <td class="px-6 py-4 text-sm text-gray-600">${studentNames[i].email}</td>
+              <td class="px-6 py-4 text-sm text-gray-700 font-mono">${studentNames[i].matric}</td>
+              <td class="px-6 py-4 text-center">
+                <img
+                  src="delete-symbol.svg"
+                  alt="Delete"
+                  class="inline-block w-5 h-5 cursor-pointer hover:scale-110 transition transform duration-200 opacity-70 hover:opacity-100"
+                  onclick="showDeleteOptions(${i})"
+                />
               </td>
             </tr>`;
-  } 
+        } 
+        
+        table.innerHTML += `</tbody>`;
   }
   
   function showDeleteOptions(index) {
